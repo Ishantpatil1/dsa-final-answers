@@ -1,0 +1,48 @@
+// Online Java Compiler
+// Use this editor to write, compile and run your Java code online
+import java.util.*;
+class Spiral {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n=3;
+        int m=3;
+        int rowstart= 0;
+        int rowend= n-1;
+        int colstart= 0;
+        int colend= m-1;
+        
+        int numbers[][]= new int[n][m];
+        System.out.println("enter the numbers in array");
+         for(int i=0; i<n; i++){
+             for(int j=0; j<m; j++){
+                 numbers[i][j] = sc.nextInt();
+             }
+               
+         }
+       
+         while(rowstart <= rowend && colstart <= colend){
+             for(int i=colstart ; i<=colend; i++){
+                         System.out.print(numbers[rowstart][i]);  
+             }
+                         rowstart++;
+               for(int i=rowstart ; i<=rowend; i++){
+                         System.out.print(numbers[i][colend]);  
+             }        
+             colend--;
+             for(int i=colend ; i>=colstart; i--){
+                         System.out.print(numbers[rowend][i]);  
+             }
+             rowend--;
+             for(int i=rowend ; i>=rowstart; i--){
+                        System.out.print(numbers[i][colstart]);  
+             }
+             colstart++;
+         }
+        //  for(int i=0; i<n; i++){
+        //      for(int j=0; j<m; j++){
+        //          System.out.print(numbers[i][j]);
+        //      }
+        //      System.out.println();
+        //  }
+    }
+}
